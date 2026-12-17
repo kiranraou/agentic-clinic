@@ -1,0 +1,1 @@
+command: ["python", "databricks_app.py"]

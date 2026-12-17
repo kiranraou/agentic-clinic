@@ -57,6 +57,17 @@ cd agentic-clinic/agentic_clinic && python serve.py 8080   # terminal 2
 Open **http://127.0.0.1:8080/** (the clinic). The health plan is at http://localhost:8081/.
 Use exactly these two addresses: the sites must be on different host names.
 
+## Try it in Databricks (one app, both sites)
+
+`databricks_app.py` serves the clinic at `/clinic/` and the health plan at `/plan/` from one
+Databricks App and connects them. Both share one address there, so the consent card for the
+partner call does not appear in this mode (it does on the public hosts).
+
+1. Databricks: **Workspace → Create → Git folder** → `https://github.com/kiranraou/agentic-clinic.git` (branch `main`).
+2. **Compute → Apps → Create app → Create a custom app**, name `agentic-clinic`, no resources.
+3. **Deploy** from the Git folder's root (it holds `app.yaml`).
+4. Open the app URL; it goes to `/clinic/`. Locally: `python databricks_app.py 8090`.
+
 ## Run it locally with the challenge tools
 
 Needs Node.js 22+ and a clone of the challenge repo next to this one.
