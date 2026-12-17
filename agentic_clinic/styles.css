@@ -17,11 +17,12 @@ header a { color: #fff; text-decoration: none; margin-right: 14px; }
 .brand span { font-weight: 400; }
 main { max-width: 1120px; margin: 0 auto; padding: 16px; }
 h1 { margin: 8px 0; }
-.demo-note { background: #fff4d6; border: 1px solid #e8cf86; padding: 8px 12px; border-radius: 6px; }
+.demo-note { overflow: hidden; background: #fff4d6; border: 1px solid #e8cf86; padding: 8px 12px; border-radius: 6px; }
 .muted { color: var(--muted); }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 section { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-top: 16px; }
-.intro { background: transparent; border: 0; padding: 0; }
+.intro { background: transparent; border: 0; padding: 0; display: flow-root; }
+.hero-art { float: right; width: 300px; max-width: 40%; height: auto; margin: 0 0 12px 20px; }
 label { display: block; font-weight: 600; margin-top: 10px; }
 textarea, input, select { width: 100%; font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; }
 button { margin-top: 10px; padding: 8px 14px; font: inherit; color: #fff; background: var(--primary); border: 0; border-radius: 6px; cursor: pointer; }
@@ -34,7 +35,7 @@ button.secondary { background: #fff; color: var(--primary); border: 1px solid va
 .speaker { display: block; font-size: 12px; font-weight: 700; color: var(--muted); }
 .flags li { color: var(--flag); }
 footer { text-align: center; color: var(--muted); padding: 24px 16px; }
-@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .layout { grid-template-columns: 1fr; } .hero-art { float: none; display: block; width: 100%; max-width: 360px; margin: 0 auto 12px; } }
 
 /* Assistant layout. Append to the site's stylesheet and set the colors to the site's palette. */
 .assistant { margin-top: 48px; }
