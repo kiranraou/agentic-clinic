@@ -46,7 +46,18 @@ The site owner pays for no AI calls and stores no data.
 | Shared reads for other sites | `health_plan/bridge/bridge-actions.js` (public policy only) |
 | Two-agent network | `clinic_scribe` + `note_safety_reviewer` |
 
-## Run it locally
+## Try it on your computer (Python only)
+
+```shell
+git clone https://github.com/kiranraou/agentic-clinic.git
+cd agentic-clinic/health_plan && python serve.py 8081      # terminal 1
+cd agentic-clinic/agentic_clinic && python serve.py 8080   # terminal 2
+```
+
+Open **http://127.0.0.1:8080/** (the clinic). The health plan is at http://localhost:8081/.
+Use exactly these two addresses: the sites must be on different host names.
+
+## Run it locally with the challenge tools
 
 Needs Node.js 22+ and a clone of the challenge repo next to this one.
 
