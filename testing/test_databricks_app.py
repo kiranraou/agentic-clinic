@@ -20,7 +20,11 @@ class DatabricksAppTest(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
-        cls.server = databricks_app.http.server.ThreadingHTTPServer(("127.0.0.1", 0), databricks_app.Handler)
+        class QuietHandler(databricks_app.Handler):
+            def log_message(self, fmt, *args):
+                pass  # keep the test output to results only
+
+        cls.server = databricks_app.http.server.ThreadingHTTPServer(("127.0.0.1", 0), QuietHandler)
         cls.port = cls.server.server_address[1]
         threading.Thread(target=cls.server.serve_forever, daemon=True).start()
 
