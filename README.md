@@ -91,6 +91,14 @@ or another that allows browser calls; use a key with a low spending limit), and 
 
 ### Tests and checks
 
+The test pack is in [`testing/`](testing/): the [test plan](testing/TEST_PLAN.md) with paste-ready synthetic test data, [`test_cases.csv`](testing/test_cases.csv) for tracking results, and 81 unit tests. Run them all with:
+
+```shell
+python testing/run_unit_tests.py
+```
+
+Or one suite at a time:
+
 ```shell
 (cd agentic_clinic && node --test "tests/*.test.mjs")
 (cd health_plan && node --test "tests/*.test.mjs")

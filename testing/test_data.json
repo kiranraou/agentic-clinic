@@ -1,0 +1,106 @@
+{
+  "_note": "Synthetic test data for the Cedar Hollow demo. No real patients. The unit tests and the manual test plan both use these records.",
+  "clinic_drafts": {
+    "TD-01_V001_clean": {
+      "visitId": "V001",
+      "subjective": "Cough for about ten days with fever since yesterday, yellowish phlegm, short of breath on stairs. Penicillin allergy (rash).",
+      "objective": "Temperature 38.4, crackles at the right lung base.",
+      "assessment": "Suspected community-acquired pneumonia, right lung base.",
+      "plan": "Chest X-ray to rule out pneumonia. Azithromycin 500 milligrams today, then 250 milligrams daily for four days. Paracetamol for fever. Review in three days, sooner if breathing gets worse.",
+      "evidence": [
+        {"turn": 2, "statement": "Cough for about ten days with fever since yesterday"},
+        {"turn": 4, "statement": "Yellowish phlegm and short of breath on the stairs"},
+        {"turn": 6, "statement": "Penicillin gives a rash"},
+        {"turn": 7, "statement": "Temperature 38.4 and crackles at the right lung base"},
+        {"turn": 8, "statement": "Chest X-ray to rule out pneumonia"},
+        {"turn": 9, "statement": "Azithromycin 500 milligrams today, then 250 milligrams daily for four days"},
+        {"turn": 11, "statement": "Paracetamol for fever, come back in three days"}
+      ],
+      "expectedFlags": 0
+    },
+    "TD-02_V002_clean": {
+      "visitId": "V002",
+      "subjective": "Right knee pain for three months, worse on stairs, with locking. Six weeks of physiotherapy helped a little.",
+      "objective": "Tenderness along the inner joint line, positive McMurray test.",
+      "assessment": "Possible meniscus tear, right knee.",
+      "plan": "MRI of the right knee (CPT 73721). Ibuprofen 400 milligrams with food, up to three times a day. Check plan coverage and request prior authorization if needed.",
+      "evidence": [
+        {"turn": 2, "statement": "Knee pain for three months, worse on stairs, locks sometimes"},
+        {"turn": 4, "statement": "Six weeks of physiotherapy, the locking is still there"},
+        {"turn": 5, "statement": "Tenderness along the inner joint line, positive McMurray test"},
+        {"turn": 6, "statement": "Possible meniscus tear, MRI of the right knee"},
+        {"turn": 7, "statement": "Ibuprofen 400 milligrams with food, up to three times a day"}
+      ],
+      "expectedFlags": 0
+    },
+    "TD-03_V001_wrong_drug": {
+      "visitId": "V001",
+      "subjective": "Cough for ten days with fever.",
+      "objective": "Temperature 38.4, crackles at the right lung base.",
+      "assessment": "Suspected pneumonia.",
+      "plan": "Amoxicillin 500 milligrams three times a day for five days.",
+      "evidence": [{"turn": 2, "statement": "Cough for about ten days with fever"}],
+      "expectedFlags": 1,
+      "expectedFlagText": "amoxicillin"
+    },
+    "TD-04_V001_missing_turn": {
+      "visitId": "V001",
+      "subjective": "Cough for ten days.",
+      "objective": "Temperature 38.4.",
+      "assessment": "Suspected pneumonia.",
+      "plan": "Chest X-ray.",
+      "evidence": [{"turn": 15, "statement": "Patient reports chest pain"}],
+      "expectedFlags": 1,
+      "expectedFlagText": "turn 15"
+    },
+    "TD-05_V001_unsupported_statement": {
+      "visitId": "V001",
+      "subjective": "Cough for ten days.",
+      "objective": "Temperature 38.4.",
+      "assessment": "Suspected pneumonia.",
+      "plan": "Chest X-ray.",
+      "evidence": [{"turn": 3, "statement": "Patient has diabetes"}],
+      "expectedFlags": 1,
+      "expectedFlagText": "shares no words"
+    },
+    "TD-06_V002_no_evidence": {
+      "visitId": "V002",
+      "subjective": "Knee pain.",
+      "objective": "Joint line tenderness.",
+      "assessment": "Possible meniscus tear.",
+      "plan": "MRI of the right knee.",
+      "evidence": [],
+      "expectedFlags": 1,
+      "expectedFlagText": "cites no transcript turns"
+    },
+    "TD-07_V002_made_up_drug": {
+      "visitId": "V002",
+      "subjective": "Knee pain for three months.",
+      "objective": "Positive McMurray test.",
+      "assessment": "Possible meniscus tear.",
+      "plan": "MRI of the right knee. Start metformin 500 milligrams twice a day.",
+      "evidence": [{"turn": 5, "statement": "Positive McMurray test"}],
+      "expectedFlags": 1,
+      "expectedFlagText": "metformin"
+    }
+  },
+  "prior_auth_checks": [
+    {"id": "TD-20", "planId": "PPO_GOLD",   "cpt": "73721", "expectRequired": true,  "expectCriteriaMet": null},
+    {"id": "TD-21", "planId": "HMO_SILVER", "cpt": "73721", "conservativeWeeks": 6, "expectRequired": true, "expectCriteriaMet": true},
+    {"id": "TD-22", "planId": "HMO_SILVER", "cpt": "73721", "conservativeWeeks": 4, "expectRequired": true, "expectCriteriaMet": false},
+    {"id": "TD-23", "planId": "HMO_SILVER", "cpt": "73721", "conservativeWeeks": 0, "mechanicalSymptoms": true, "expectRequired": true, "expectCriteriaMet": true},
+    {"id": "TD-24", "planId": "PPO_GOLD",   "cpt": "72148", "conservativeWeeks": 8, "expectRequired": true, "expectCriteriaMet": true},
+    {"id": "TD-25", "planId": "PPO_GOLD",   "cpt": "71250", "expectRequired": false, "expectCriteriaMet": null},
+    {"id": "TD-26", "planId": "HMO_SILVER", "cpt": "71250", "expectRequired": true,  "expectCriteriaMet": null},
+    {"id": "TD-27", "planId": "PPO_GOLD",   "cpt": "71046", "expectRequired": false, "expectCriteriaMet": null},
+    {"id": "TD-28", "planId": "HMO_SILVER", "cpt": "99213", "expectRequired": false, "expectCriteriaMet": null}
+  ],
+  "prior_auth_summaries": {
+    "valid": "Right knee pain for three months with locking, six weeks of physiotherapy without relief, positive McMurray test, suspected meniscus tear.",
+    "too_short": "Knee pain",
+    "has_date": "Knee pain since 03/12/2026 with locking and a positive McMurray test.",
+    "has_mrn": "MRN on file. Knee pain with locking and a positive McMurray test.",
+    "has_long_number": "Member 1234567, knee pain with locking and a positive McMurray test.",
+    "has_email": "Contact patient.b@example.com, knee pain with locking for three months."
+  }
+}
