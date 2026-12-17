@@ -16,19 +16,33 @@ import unittest
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
+def node_works(path):
+    """True when this Node runs on this computer and is version 22 or newer.
+
+    A Node built for another processor (an x86 build on an ARM computer, say) fails here
+    with "Exec format error", so the next candidate is tried.
+    """
+    try:
+        out = subprocess.run([path, "--version"], capture_output=True, text=True, timeout=30).stdout.strip()
+        return int(out.lstrip("v").split(".")[0]) >= 22
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
 def node_command():
-    """The Node executable: the one on PATH, else the one from the nodejs-wheel-binaries package."""
-    found = shutil.which("node")
-    if found:
-        return [found]
+    """A working Node: from the nodejs-wheel-binaries package if installed, else from PATH."""
+    candidates = []
     try:
         import nodejs_wheel
+        folder = os.path.dirname(nodejs_wheel.__file__)
+        candidates += [os.path.join(folder, name) for name in ("bin/node", "node.exe", "bin/node.exe")]
     except ImportError:
-        return None
-    folder = os.path.dirname(nodejs_wheel.__file__)
-    for name in ("bin/node", "node.exe", "bin/node.exe"):
-        if os.path.isfile(os.path.join(folder, name)):
-            return [os.path.join(folder, name)]
+        pass
+    if shutil.which("node"):
+        candidates.append(shutil.which("node"))
+    for path in candidates:
+        if os.path.isfile(path) and node_works(path):
+            return [path]
     return None
 
 
@@ -48,7 +62,7 @@ def main():
     node = node_command()
     for site in ("agentic_clinic", "health_plan"):
         if not node:
-            rows.append((site, 0, ["Node is not installed: run  %pip install nodejs-wheel-binaries  first"]))
+            rows.append((site, 0, ["No working Node 22+ found: run  %pip install nodejs-wheel-binaries  first"]))
             continue
         passed, failed, output = run_js(site, node)
         if failed:
